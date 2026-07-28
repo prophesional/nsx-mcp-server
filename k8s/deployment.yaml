@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nsx-mcp-server
+  namespace: mcp
+  labels:
+    app: nsx-mcp-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nsx-mcp-server
+  template:
+    metadata:
+      labels:
+        app: nsx-mcp-server
+    spec:
+      containers:
+        - name: mcp-server
+          image: ghcr.io/prophesional/nsx-mcp-server:main
+          imagePullPolicy: Always
+          env:
+            - name: NSX_ALB_HOST
+              value: "https://<your-alb-ip-or-hostname>"
+            - name: NSX_ALB_SKIP_TLS
+              value: "1"
+            - name: NSX_ALB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: nsx-alb-credentials
+                  key: NSX_ALB_USERNAME
+            - name: NSX_ALB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: nsx-alb-credentials
+                  key: NSX_ALB_PASSWORD

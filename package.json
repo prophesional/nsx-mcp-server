@@ -1,0 +1,25 @@
+{
+  "name": "@modelcontextprotocol/server-nsx-alb",
+  "version": "1.0.0",
+  "description": "MCP server for NSX Advanced Load Balancer",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "^1.0.1",
+    "@types/node": "^26.1.2",
+    "jsonwebtoken": "^9.0.3",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}
